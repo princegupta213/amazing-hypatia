@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { 
   AlertOctagon, CheckCircle2, ShieldAlert, 
-  MessageSquare, AlertCircle, RefreshCw, X, Send, Loader2 
+  MessageSquare, AlertCircle, RefreshCw, X, Send, Loader2, Sparkles 
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Card, CardTitle } from '../ui/Card';
@@ -21,15 +21,14 @@ export default function CenterInbox() {
   const handleResolveAlert = (id: number) => {
     updateState(prev => {
       // Find the alert
-      const targetAlert = prev.inboxAlerts.find(a => a.id === id);
+      const targetAlert = prev.plan.inboxAlerts.find(a => a.id === id);
       if (!targetAlert) return prev;
 
       // Prepare updates
-      const updatedStrategy = { ...prev.launchStrategy };
-      const updatedTimeline = [...prev.trustTimeline];
-      const updatedGoal = { ...prev.currentGoal };
-      let updatedConfidence = prev.launchConfidence;
-      let updatedChecklist = [...prev.checklist];
+      const updatedStrategy = { ...prev.plan.launchStrategy };
+      const updatedTimeline = [...prev.plan.trustTimeline];
+      let updatedConfidence = prev.plan.launchConfidence;
+      let updatedChecklist = [...prev.plan.checklist];
 
       const getFormattedTime = () => {
         return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -38,7 +37,6 @@ export default function CenterInbox() {
       if (id === 1) {
         // Onboarding Anomaly Resolution
         updatedConfidence = 91;
-        updatedGoal.progress = 76;
         updatedTimeline.unshift({
           id: Date.now(),
           recommendation: 'Deploy onboarding flow layout revision',
@@ -51,7 +49,6 @@ export default function CenterInbox() {
       } else if (id === 2) {
         // Pricing Conflict Resolution
         updatedStrategy.pricingModel = 'Enterprise Pricing Model ($499/mo)';
-        updatedGoal.blockedBy = 'None';
         updatedTimeline.unshift({
           id: Date.now(),
           recommendation: 'Switch pricing model to match Enterprise segment',
@@ -64,7 +61,6 @@ export default function CenterInbox() {
       } else if (id === 3) {
         // Escalate Pricing Selection
         updatedStrategy.pricingModel = 'Strategy B: Usage-based (High Adoption)';
-        updatedGoal.blockedBy = 'None';
         updatedTimeline.unshift({
           id: Date.now(),
           recommendation: 'Adopt pricing Strategy B (High Adoption)',
@@ -76,7 +72,7 @@ export default function CenterInbox() {
         });
       } else if (id === 4) {
         // Timeline shift approval
-        updatedChecklist = prev.checklist.map(item => ({
+        updatedChecklist = prev.plan.checklist.map(item => ({
           ...item,
           task: item.task + ' (Delayed +5d)'
         }));
@@ -93,12 +89,14 @@ export default function CenterInbox() {
 
       return {
         ...prev,
-        launchConfidence: updatedConfidence,
-        currentGoal: updatedGoal,
-        launchStrategy: updatedStrategy,
-        trustTimeline: updatedTimeline,
-        checklist: updatedChecklist,
-        inboxAlerts: prev.inboxAlerts.map(a => a.id === id ? { ...a, resolved: true } : a)
+        plan: {
+          ...prev.plan,
+          launchConfidence: updatedConfidence,
+          launchStrategy: updatedStrategy,
+          trustTimeline: updatedTimeline,
+          checklist: updatedChecklist,
+          inboxAlerts: prev.plan.inboxAlerts.map(a => a.id === id ? { ...a, resolved: true } : a)
+        }
       };
     });
 
@@ -129,10 +127,10 @@ export default function CenterInbox() {
   const handleIgnoreAlert = (id: number) => {
     updateState(prev => {
       // Find the alert
-      const targetAlert = prev.inboxAlerts.find(a => a.id === id);
+      const targetAlert = prev.plan.inboxAlerts.find(a => a.id === id);
       if (!targetAlert) return prev;
 
-      const updatedTimeline = [...prev.trustTimeline];
+      const updatedTimeline = [...prev.plan.trustTimeline];
       const getFormattedTime = () => {
         return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
       };
@@ -152,15 +150,18 @@ export default function CenterInbox() {
 
       return {
         ...prev,
-        trustTimeline: updatedTimeline,
-        inboxAlerts: prev.inboxAlerts.map(a => a.id === id ? { ...a, resolved: true } : a)
+        plan: {
+          ...prev.plan,
+          trustTimeline: updatedTimeline,
+          inboxAlerts: prev.plan.inboxAlerts.map(a => a.id === id ? { ...a, resolved: true } : a)
+        }
       };
     });
 
     triggerToast('Recommendation ignored. Ava logged result to Trust Timeline.', 'info');
   };
 
-  const activeAlerts = state.inboxAlerts.filter(a => !a.resolved);
+  const activeAlerts = state.plan.inboxAlerts.filter(a => !a.resolved);
 
   return (
     <section className="flex-1 border-r border-zinc-900 bg-zinc-950/10 p-5 space-y-6 overflow-y-auto h-full scrollbar-thin select-none relative">
@@ -175,6 +176,32 @@ export default function CenterInbox() {
           {activeAlerts.length} Decisions Required
         </span>
       </div>
+
+      {state.consistencyImpact && (
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -10 }}
+          className="p-4 rounded-2xl bg-violet-650/5 border border-violet-500/10 space-y-2 text-[11px] leading-relaxed text-zinc-350 relative overflow-hidden"
+        >
+          <div className="text-[9px] font-bold text-violet-400 uppercase tracking-wider font-mono flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Ava Recalculated Alignment</span>
+          </div>
+          <div>
+            <strong className="text-zinc-200">Alignment Action:</strong> {state.consistencyImpact.what}
+          </div>
+          <div>
+            <strong className="text-zinc-200">Ava&apos;s Rationale:</strong> {state.consistencyImpact.why}
+          </div>
+          <div className="flex flex-wrap gap-1.5 pt-1.5 items-center">
+            <span className="text-[9px] text-zinc-500 font-bold uppercase tracking-wider font-mono mr-1">Updated Workspaces:</span>
+            {state.consistencyImpact.affected.map((doc, idx) => (
+              <Badge key={idx} variant="violet" className="text-[8px] py-0">{doc}</Badge>
+            ))}
+          </div>
+        </motion.div>
+      )}
 
       {/* Inbox Cards list */}
       <div className="space-y-4 overflow-hidden">

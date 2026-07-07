@@ -6,19 +6,25 @@ import { useLaunch } from '../../context/LaunchContext';
 
 export default function ResearchTab() {
   const { state, updateState } = useLaunch();
-  const { competitors, swot, gap, tam } = state.research;
+  const { competitors, swot, gap, tam } = state.brain.research;
 
   const handleCompetitorsChange = (val: string) => {
     updateState(prev => ({
       ...prev,
-      research: { ...prev.research, competitors: val }
+      brain: {
+        ...prev.brain,
+        research: { ...prev.brain.research, competitors: val }
+      }
     }));
   };
 
   const handleSwotChange = (val: string) => {
     updateState(prev => ({
       ...prev,
-      research: { ...prev.research, swot: val }
+      brain: {
+        ...prev.brain,
+        research: { ...prev.brain.research, swot: val }
+      }
     }));
   };
 

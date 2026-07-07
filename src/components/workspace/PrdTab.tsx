@@ -5,12 +5,15 @@ import { useLaunch } from '../../context/LaunchContext';
 
 export default function PrdTab() {
   const { state, updateState } = useLaunch();
-  const { objectives, userStories, criteria } = state.prd;
+  const { objectives, userStories, criteria } = state.brain.prd;
 
   const handlePrdChange = (field: 'objectives' | 'userStories' | 'criteria', val: string) => {
     updateState(prev => ({
       ...prev,
-      prd: { ...prev.prd, [field]: val }
+      brain: {
+        ...prev.brain,
+        prd: { ...prev.brain.prd, [field]: val }
+      }
     }));
   };
 
@@ -32,7 +35,7 @@ export default function PrdTab() {
         <div className="space-y-1">
           <label className="text-[9px] text-zinc-500 font-bold uppercase tracking-wider block">User Stories</label>
           <textarea 
-            className="w-full h-24 bg-zinc-950/50 border border-zinc-850 rounded-xl p-3 text-xs text-zinc-300 focus:outline-none focus:border-violet-500 font-sans resize-none"
+            className="w-full h-24 bg-zinc-950/50 border border-zinc-850 rounded-xl p-3 text-xs text-zinc-350 focus:outline-none focus:border-violet-500 font-sans resize-none"
             value={userStories}
             onChange={(e) => handlePrdChange('userStories', e.target.value)}
           />
@@ -41,7 +44,7 @@ export default function PrdTab() {
         <div className="space-y-1">
           <label className="text-[9px] text-zinc-500 font-bold uppercase tracking-wider block">Acceptance Criteria</label>
           <textarea 
-            className="w-full h-24 bg-zinc-950/50 border border-zinc-850 rounded-xl p-3 text-xs text-zinc-300 focus:outline-none focus:border-violet-500 font-sans resize-none"
+            className="w-full h-24 bg-zinc-950/50 border border-zinc-850 rounded-xl p-3 text-xs text-zinc-350 focus:outline-none focus:border-violet-500 font-sans resize-none"
             value={criteria}
             onChange={(e) => handlePrdChange('criteria', e.target.value)}
           />

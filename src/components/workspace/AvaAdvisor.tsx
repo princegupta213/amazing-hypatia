@@ -13,8 +13,8 @@ export default function AvaAdvisor() {
 
   // Helper to generate deterministic recommendations based on audience & preference
   const getAvaAdvice = () => {
-    const aud = state.targetAudience;
-    const pref = state.decisionPreference;
+    const aud = state.brain.targetAudience;
+    const pref = state.brain.decisionPreference;
 
     if (aud === 'smb') {
       if (pref === 'growth') {
@@ -82,7 +82,7 @@ export default function AvaAdvisor() {
         {showAdvice && (
           <button 
             onClick={() => setShowAdvice(false)}
-            className="text-zinc-500 hover:text-zinc-300 p-0.5 rounded transition-all cursor-pointer"
+            className="text-zinc-500 hover:text-zinc-300 p-0.5 rounded transition-colors cursor-pointer"
           >
             <X className="w-3.5 h-3.5" />
           </button>
@@ -100,7 +100,7 @@ export default function AvaAdvisor() {
             className="space-y-3"
           >
             <p className="text-[11px] text-zinc-400 font-light leading-relaxed">
-              Ask Ava for recommendation plans aligned with your active Target Audience (<strong className="text-zinc-300 capitalize">{state.targetAudience}</strong>) and Preference (<strong className="text-zinc-300 capitalize">{state.decisionPreference}</strong>).
+              Ask Ava for recommendation plans aligned with your active Target Audience (<strong className="text-zinc-300 capitalize">{state.brain.targetAudience}</strong>) and Preference (<strong className="text-zinc-300 capitalize">{state.brain.decisionPreference}</strong>).
             </p>
             <Button 
               variant="primary" 
@@ -122,19 +122,19 @@ export default function AvaAdvisor() {
           >
             {/* Recommendation statement */}
             <div className="space-y-0.5">
-              <span className="text-[8px] text-zinc-500 font-bold uppercase tracking-wider font-mono">Ava&apos;s Recommendation</span>
+              <span className="text-[8px] text-zinc-550 font-bold uppercase tracking-wider font-mono">Ava&apos;s Recommendation</span>
               <p className="text-zinc-200 font-bold leading-relaxed">{advice.recommendation}</p>
             </div>
 
             {/* Reasoning details */}
             <div className="space-y-0.5">
-              <span className="text-[8px] text-zinc-500 font-bold uppercase tracking-wider font-mono">Reasoning</span>
+              <span className="text-[8px] text-zinc-550 font-bold uppercase tracking-wider font-mono">Reasoning</span>
               <p className="text-zinc-400 font-light leading-relaxed">{advice.reasoning}</p>
             </div>
 
             {/* Tradeoffs */}
             <div className="space-y-0.5">
-              <span className="text-[8px] text-zinc-500 font-bold uppercase tracking-wider font-mono flex items-center gap-1">
+              <span className="text-[8px] text-zinc-550 font-bold uppercase tracking-wider font-mono flex items-center gap-1">
                 <ShieldAlert className="w-3 h-3 text-amber-500" />
                 <span>Tradeoffs</span>
               </span>
@@ -142,7 +142,7 @@ export default function AvaAdvisor() {
             </div>
 
             {/* Expected Impact */}
-            <div className="p-2.5 bg-violet-600/10 border border-violet-500/20 rounded-xl space-y-0.5">
+            <div className="p-2.5 bg-violet-650/15 border border-violet-500/20 rounded-xl space-y-0.5">
               <span className="text-[8px] text-violet-400 font-bold uppercase tracking-wider font-mono flex items-center gap-1">
                 <Award className="w-3 h-3 text-violet-400" />
                 <span>Expected Impact</span>

@@ -13,14 +13,20 @@ export default function ChecklistTab() {
   const toggleDone = (id: number) => {
     updateState(prev => ({
       ...prev,
-      checklist: prev.checklist.map(item => item.id === id ? { ...item, done: !item.done } : item)
+      plan: {
+        ...prev.plan,
+        checklist: prev.plan.checklist.map(item => item.id === id ? { ...item, done: !item.done } : item)
+      }
     }));
   };
 
   const editTask = (id: number, text: string) => {
     updateState(prev => ({
       ...prev,
-      checklist: prev.checklist.map(item => item.id === id ? { ...item, task: text } : item)
+      plan: {
+        ...prev.plan,
+        checklist: prev.plan.checklist.map(item => item.id === id ? { ...item, task: text } : item)
+      }
     }));
   };
 
@@ -29,7 +35,7 @@ export default function ChecklistTab() {
       <div className="text-xs font-bold text-zinc-300">Cross-Functional Launch Checklist</div>
       
       <div className="space-y-2 text-xs">
-        {state.checklist.map((item) => (
+        {state.plan.checklist.map((item) => (
           <div 
             key={item.id} 
             className={`p-3.5 rounded-xl border border-zinc-900 bg-zinc-950/40 flex justify-between items-center gap-3 transition-all duration-300 ${

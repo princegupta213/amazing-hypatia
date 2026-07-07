@@ -6,7 +6,7 @@ import { useLaunch } from '../../context/LaunchContext';
 
 export default function LaunchStrategyTab() {
   const { state, updateState } = useLaunch();
-  const { valueProp, personas, pricingModel, channels } = state.launchStrategy;
+  const { valueProp, personas, pricingModel, channels } = state.plan.launchStrategy;
 
   const isPersonasHighlighted = state.highlightedFields.includes('personas');
   const isPricingHighlighted = state.highlightedFields.includes('pricing');
@@ -14,7 +14,10 @@ export default function LaunchStrategyTab() {
   const handleStrategyChange = (field: 'valueProp' | 'personas', val: string) => {
     updateState(prev => ({
       ...prev,
-      launchStrategy: { ...prev.launchStrategy, [field]: val }
+      plan: {
+        ...prev.plan,
+        launchStrategy: { ...prev.plan.launchStrategy, [field]: val }
+      }
     }));
   };
 
@@ -60,6 +63,20 @@ export default function LaunchStrategyTab() {
           <div className="text-zinc-500">{channels}</div>
         </Card>
       </div>
+
+      {/* SECTION: SUPPORT FAQs */}
+      <div className="space-y-3 pt-3 border-t border-zinc-900">
+        <div className="text-[10px] font-bold text-zinc-350 uppercase tracking-wider font-mono">Launch Support FAQs</div>
+        <div className="space-y-2">
+          {state.plan.faqs.map((faq) => (
+            <Card key={faq.id} className="p-3.5 bg-zinc-900/10 border border-zinc-850 space-y-1.5">
+              <div className="font-bold text-[11px] text-zinc-200">{faq.question}</div>
+              <div className="text-[10.5px] font-light text-zinc-400 leading-relaxed">{faq.answer}</div>
+            </Card>
+          ))}
+        </div>
+      </div>
+
     </div>
   );
 }
