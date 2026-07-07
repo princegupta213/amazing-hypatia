@@ -135,7 +135,7 @@ const defaultBrain: ProjectBrain = {
   dependencies: 'NBFC register API checks and regulatory compliance audits.',
   constraints: 'Strict interest rate capping rules and secure KYC mandates.',
   risks: [
-    'Collateral asset volatility lag during high market volatility.',
+    'Collateral asset valuation lag during high market volatility.',
     'Conversion drop-offs during long compliance KYC verification steps.'
   ],
   glossary: [
@@ -359,24 +359,171 @@ export function LaunchProvider({ children }: { children: React.ReactNode }) {
         let inferredGoal = 'Activation > 35%';
         let inferredDependency = 'Product deployment';
 
+        // 1. Defaults values
+        let researchVal = { ...prev.brain.research };
+        let prdVal = { ...prev.brain.prd };
+        let strategyVal = { ...prev.plan.launchStrategy };
+        let checklistVal = [...prev.plan.checklist];
+        let faqsVal = [...prev.plan.faqs];
+        let experimentsVal = { ...prev.plan.experiments };
+        let alertsVal = [...prev.plan.inboxAlerts];
+        let completedVal = [...prev.plan.completedTasks];
+        let activeVal = [...prev.plan.activeTasks];
+
+        // 2. Fintech Keyword Segment
         if (text.includes('mutual') || text.includes('loan') || text.includes('finance') || text.includes('fintech')) {
           inferredName = 'Loan Against Mutual Funds (LAMF)';
           inferredIndustry = 'Fintech';
           inferredMetric = 'First-time user disbursement rate';
           inferredGoal = 'Disbursements > 35%';
           inferredDependency = 'NBFC partner compliance registries';
-        } else if (text.includes('health') || text.includes('medical') || text.includes('clinical') || text.includes('patient')) {
+          
+          researchVal = {
+            competitors: 'Google Search, Apple Replay, Perplexity, Notion Canvas',
+            swot: 'STRENGTHS: Deep context integration, automated checklist timelines.\nWEAKNESSES: Dependency on upstream PRD qualities.\nOPPORTUNITIES: Enterprise compliance expansion.\nTHREATS: Fast copier features from legacy project trackers.',
+            gap: 'SMB teams seeking automated client reports with zero manual exports.',
+            tam: 'Estimated $1.2B global TAM in project metadata alignments.'
+          };
+          prdVal = {
+            objectives: 'Improve user activation rates by eliminating multi-step configuration wizards.',
+            userStories: `- As a user, I want to paste my PRD so that Ava can audit consistency immediately.\n- As a PM, I want to approve pricing shifts directly from my inbox feed.`,
+            criteria: `- Target shifts (SMB -> Enterprise) update GTM pricing structures.\n- Approved inbox decisions are logged to the Decision Timeline.`
+          };
+          strategyVal = {
+            valueProp: 'The proactive AI product teammate that GTM launch logistics, keeps checklists consistent, and escalates judgment.',
+            personas: 'The Startup Founder / Lean PM: Overwhelmed by cross-departmental coordination, manual checklist updates, and copy consistency across channels.',
+            pricingModel: 'Usage-based subscription starting at $29/mo tier.',
+            channels: 'Product Hunt launch, HackerNews post, direct email list.'
+          };
+          checklistVal = [
+            { id: 1, task: 'Scale asset verification sync servers', dept: 'Engineering', done: true },
+            { id: 2, task: 'Deploy onboarding email triggers', dept: 'Marketing', done: false },
+            { id: 3, task: 'Train support on collateral volatility limits', dept: 'Support', done: false }
+          ];
+          faqsVal = [
+            { id: 1, question: 'How does Ava verify collateral values?', answer: 'Ava continuously audits your asset registers, fetches mutual fund LTV rates, and triggers margin alert notifications.' },
+            { id: 2, question: 'Does this platform support multiple NBFC partners?', answer: 'Yes. Our infrastructure supports active NBFC partner registries, routing disbursements dynamically.' }
+          ];
+          experimentsVal = {
+            headlineA: 'Instant credit against mutual funds',
+            headlineB: 'Your investments, unlocked.',
+            ctrA: '4.2% CTR',
+            ctrB: '5.6% CTR'
+          };
+          alertsVal = [
+            { id: 1, time: '9:15 AM', title: 'Ava detected 18% activation drop-off at Step 4 KYC onboarding.', type: 'Anomaly', variant: 'danger', description: 'Bypassing step 4 fields and deferring checks increases user onboarding.', evidence: 'Step 4 drop: 18%', confidence: 81, resolved: false },
+            { id: 2, time: '10:30 AM', title: 'Target audience set to Enterprise, but pricing is set to SMB self-serve tier ($29/mo).', type: 'Conflict', variant: 'warning', description: 'Enterprise targets require corporate annual pricing contracts.', evidence: 'Audience vs Pricing Mismatch', confidence: 90, resolved: false }
+          ];
+        } 
+        // 3. Healthcare Keyword Segment
+        else if (text.includes('health') || text.includes('medical') || text.includes('clinical') || text.includes('patient')) {
           inferredName = 'MedFlow Clinical Portal';
           inferredIndustry = 'Healthcare';
           inferredMetric = 'Clinical record sync latency';
           inferredGoal = 'Sync time < 500ms';
           inferredDependency = 'HIPAA audit clearance certificates';
-        } else if (text.includes('game') || text.includes('gaming') || text.includes('retention') || text.includes('player')) {
+
+          researchVal = {
+            competitors: 'Epic Systems, Cerner EHR, Athenahealth',
+            swot: 'STRENGTHS: Secure patient charts, real-time sync.\nWEAKNESSES: Strict compliance validation queues.\nOPPORTUNITIES: Automated EHR integration.\nTHREATS: Severe fines for compliance breaches.',
+            gap: 'Clinical teams wanting fast sync under 500ms with zero EHR manual data entry.',
+            tam: 'Estimated $4.8B health-tech sync market.'
+          };
+          prdVal = {
+            objectives: 'Achieve patient portal sync latency below 500ms while maintaining full compliance audits.',
+            userStories: `- As a clinician, I want to review clinical logs so that I can diagnose patients instantly.\n- As an auditor, I want to download compliance logs for HIPAA audits.`,
+            criteria: `- Sync latency is strictly monitored and alerted if > 500ms.\n- Audit logs are encrypted and stored in secure VPCs.`
+          };
+          strategyVal = {
+            valueProp: 'The compliance-first medical portal coordinate that automates clinical records integration.',
+            personas: 'Clinical Director / Lead Auditor: Obsessed with patient data safety, HIPAA regulations, and latency.',
+            pricingModel: 'Enterprise site license starting at $2,500/month.',
+            channels: 'Medical conferences, HIPAA compliance registry portals, direct hospital sales.'
+          };
+          checklistVal = [
+            { id: 1, task: 'Conduct HIPAA penetration audit', dept: 'Legal', done: true },
+            { id: 2, task: 'Sync FHIR record APIs with hospital network', dept: 'Engineering', done: false },
+            { id: 3, task: 'Train hospital staff on patient portal usage', dept: 'Support', done: false }
+          ];
+          faqsVal = [
+            { id: 1, question: 'Is this platform HIPAA compliant?', answer: 'Yes, our database is fully encrypted at rest and in transit, backing up to secure VPC clusters.' },
+            { id: 2, question: 'How does clinical record sync work?', answer: 'We connect directly to EHR registers using HL7/FHIR protocols.' }
+          ];
+          experimentsVal = {
+            headlineA: 'Clinical records synced instantly.',
+            headlineB: 'HIPAA-compliant patient portals.',
+            ctrA: '1.2% CTR',
+            ctrB: '2.8% CTR'
+          };
+          alertsVal = [
+            { id: 1, time: '9:15 AM', title: 'Ava detected a HIPAA compliance audit log failure on node-2.', type: 'Anomaly', variant: 'danger', description: 'Bypassing node-2 or locking access to secure database. I suggest locking access and re-running audits.', evidence: 'HIPAA audit fail', confidence: 99, resolved: false },
+            { id: 2, time: '10:30 AM', title: 'VPC server latency is 720ms, which exceeds the 500ms GTM target.', type: 'Conflict', variant: 'warning', description: 'This violates GTM criteria. I suggest deploying edge replication points to optimize routing.', evidence: 'Latency > 500ms', confidence: 92, resolved: false }
+          ];
+          completedVal = [
+            'HL7/FHIR basic connector configuration',
+            'VPC security network layout setup',
+            'Legal review of patient consent templates'
+          ];
+          activeVal = [
+            'Resolving node-2 audit log configurations',
+            'Optimizing regional edge replica latencies',
+            'Preparing physician onboarding guidelines'
+          ];
+        } 
+        // 4. Gaming Keyword Segment
+        else if (text.includes('game') || text.includes('gaming') || text.includes('retention') || text.includes('player')) {
           inferredName = 'RealmQuest MMO';
           inferredIndustry = 'Gaming';
           inferredMetric = 'D30 player retention quotient';
           inferredGoal = 'D30 retention > 15%';
           inferredDependency = 'In-game virtual economy servers';
+
+          researchVal = {
+            competitors: 'Steam, Roblox, Epic Games Store',
+            swot: 'STRENGTHS: Highly engaging loops, virtual asset rewards.\nWEAKNESSES: High player drop-offs on day 30.\nOPPORTUNITIES: Direct microtransaction integrations.\nTHREATS: Player churn to competing seasonal updates.',
+            gap: 'Casual gamers seeking immersive MMO rewards with zero pay-to-win mechanics.',
+            tam: 'Estimated $8.5B virtual economy segments.'
+          };
+          prdVal = {
+            objectives: 'Improve day 30 player retention by introducing daily quest achievements and in-game economy items.',
+            userStories: `- As a player, I want to complete daily quests to earn virtual coin rewards.\n- As a guild master, I want to trade virtual items securely.`,
+            criteria: `- Player retention is tracked daily.\n- Economy transactions are signed and verified.`
+          };
+          strategyVal = {
+            valueProp: 'The immersive fantasy MMO that balances daily quest incentives and in-game trading economies.',
+            personas: 'Casual/Mid-core MMO Gamers: Seeking seasonal events, daily quest content, and fair trades.',
+            pricingModel: 'Free-to-play with optional in-game cosmetics microtransactions.',
+            channels: 'Twitch streaming campaigns, Discord communities, Reddit gaming announcements.'
+          };
+          checklistVal = [
+            { id: 1, task: 'Deploy seasonal quest servers', dept: 'Engineering', done: true },
+            { id: 2, task: 'Launch closed-beta Twitch drop events', dept: 'Marketing', done: false },
+            { id: 3, task: 'Verify economy trade database balance', dept: 'Support', done: false }
+          ];
+          faqsVal = [
+            { id: 1, question: 'Are there pay-to-win items in this game?', answer: 'No, all purchases are cosmetic-only (skins, animations, mounts).' },
+            { id: 2, question: 'How are virtual items traded?', answer: 'Trades occur in-game via our secure signed trade exchange ledger.' }
+          ];
+          experimentsVal = {
+            headlineA: 'Forge your legacy in RealmQuest.',
+            headlineB: 'Claim your daily rewards now.',
+            ctrA: '5.2% CTR',
+            ctrB: '8.6% CTR'
+          };
+          alertsVal = [
+            { id: 1, time: '9:15 AM', title: 'Ava detected player retention drop-off of 14% at Level 5 quest.', type: 'Anomaly', variant: 'danger', description: 'Level 5 boss is currently too difficult for casual players. I recommend reducing difficulty by 15%.', evidence: 'Level 5 drop: 14%', confidence: 88, resolved: false },
+            { id: 2, time: '10:30 AM', title: 'In-game trading volume exceeds normal threshold (potential trade loop exploit).', type: 'Conflict', variant: 'warning', description: 'Trade exploit detected on server-4. I suggest temporarily pausing item trades on server-4.', evidence: 'Exploit alert', confidence: 96, resolved: false }
+          ];
+          completedVal = [
+            'Level 1-4 quest paths design draft',
+            'Twitch API overlay webhook test',
+            'Skins cosmetics asset packing'
+          ];
+          activeVal = [
+            'Balancing Level 5 quest boss difficulty',
+            'Patching trade transactions loop on server-4',
+            'Reviewing seasonal events quest schedules'
+          ];
         }
 
         const updatedBrain: ProjectBrain = {
@@ -386,13 +533,22 @@ export function LaunchProvider({ children }: { children: React.ReactNode }) {
           summary: `An automated, proactive digital system designed to coordinate ${inferredIndustry.toLowerCase()} operations and track objectives.`,
           northStar: inferredMetric,
           successMetric: inferredGoal,
-          dependencies: inferredDependency
+          dependencies: inferredDependency,
+          research: researchVal,
+          prd: prdVal
         };
 
         const updatedPlan: OperatingPlan = {
           ...prev.plan,
           mission: `Launch ${inferredName} MVP`,
-          currentSprint: `Sprint 1: Core ${inferredMetric} Setup`
+          currentSprint: `Sprint 1: Core ${inferredMetric} Setup`,
+          launchStrategy: strategyVal,
+          checklist: checklistVal,
+          faqs: faqsVal,
+          experiments: experimentsVal,
+          inboxAlerts: alertsVal,
+          completedTasks: completedVal,
+          activeTasks: activeVal
         };
 
         return {
